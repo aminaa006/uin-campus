@@ -27,4 +27,10 @@ UE::UE(std::string code, std::string intitule, int credits, double coefficient)
     }
 }
 
+// Constructeur délégant : toutes les vérifications restent dans le constructeur principal.
+UE::UE(std::string code, std::string intitule, int credits)
+    : UE(std::move(code), std::move(intitule), credits, static_cast<double>(credits))
+{
+}
+
 } // namespace uin
