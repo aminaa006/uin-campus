@@ -25,7 +25,7 @@ struct ResultatUE {
     Note note;
 };
 
-/// Étudiant inscrit à l'UIN.
+/// Étudiant inscrit à l'UIN. Entité : pas de comparaisons.
 /// Invariants : nom et prénom non vides ; au plus un résultat par code d'UE.
 class Etudiant {
   public:
@@ -36,7 +36,7 @@ class Etudiant {
     /// @throws std::invalid_argument si l'identité est invalide
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const std::string& matricule() const { return identite_.matricule.texte(); }
+    [[nodiscard]] const Matricule& matricule() const { return identite_.matricule; }
     [[nodiscard]] const std::string& nom() const { return identite_.nom; }
     [[nodiscard]] const std::string& prenom() const { return identite_.prenom; }
     [[nodiscard]] std::string nomComplet() const;
@@ -46,6 +46,10 @@ class Etudiant {
 
     [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
     [[nodiscard]] bool aDesResultats() const { return !resultats_.empty(); }
+
+    /// Résultat dont la note est la plus haute (le premier en cas d'égalité).
+    /// @pre aDesResultats()
+    [[nodiscard]] const ResultatUE& meilleurResultat() const;
 
     /// Moyenne pondérée par les coefficients des UE.
     /// @pre aDesResultats()
