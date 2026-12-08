@@ -1,5 +1,6 @@
 #pragma once
 
+#include "uincampus/matricule.hpp"
 #include "uincampus/note.hpp"
 #include "uincampus/regles.hpp"
 #include "uincampus/ue.hpp"
@@ -11,8 +12,9 @@
 namespace uin {
 
 /// Identité civile d'un étudiant (agrégat : à initialiser avec des initialiseurs désignés).
+/// Le matricule est un type fort : il est forcément bien formé.
 struct Identite {
-    std::string matricule;
+    Matricule matricule;
     std::string nom;
     std::string prenom;
 };
@@ -24,23 +26,22 @@ struct ResultatUE {
 };
 
 /// Étudiant inscrit à l'UIN.
-/// Invariants : matricule, nom et prénom non vides ; au plus un résultat par code d'UE.
+/// Invariants : nom et prénom non vides ; au plus un résultat par code d'UE.
 class Etudiant {
   public:
-    /// @throws std::invalid_argument si le matricule, le nom ou le prénom est vide
+    /// @throws std::invalid_argument si le nom ou le prénom est vide
     explicit Etudiant(Identite identite);
 
     /// Étudiant et ses premiers résultats (un résultat en double remplace le précédent).
     /// @throws std::invalid_argument si l'identité est invalide
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const std::string& matricule() const { return identite_.matricule; }
+    [[nodiscard]] const std::string& matricule() const { return identite_.matricule.texte(); }
     [[nodiscard]] const std::string& nom() const { return identite_.nom; }
     [[nodiscard]] const std::string& prenom() const { return identite_.prenom; }
     [[nodiscard]] std::string nomComplet() const;
 
-    /// Enregistre la note obtenue dans une UE.
-    /// Si l'UE figure déjà dans les résultats, sa note est remplacée.
+    /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
     void enregistrerResultat(UE ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
