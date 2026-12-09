@@ -8,6 +8,7 @@
 
 #include <initializer_list>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace uin {
@@ -36,6 +37,8 @@ class Etudiant : public Personne {
     /// Étudiant et ses premiers résultats (un résultat en double remplace le précédent).
     /// @throws std::invalid_argument si l'identité est invalide
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
+
+    [[nodiscard]] std::string_view statut() const override { return "Étudiant"; }
 
     [[nodiscard]] const Matricule& matricule() const { return matricule_; }
     // nom(), prenom(), nomComplet() : hérités de Personne

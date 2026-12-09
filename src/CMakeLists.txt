@@ -15,7 +15,8 @@ add_library(uincampus_core
     matricule.cpp
     personne.cpp
     enseignant.cpp
-    administratif.cpp)
+    administratif.cpp
+    evaluation.cpp)
 add_library(uin::core ALIAS uincampus_core)
 
 target_include_directories(uincampus_core
